@@ -1,0 +1,141 @@
+import type { Metadata } from "next";
+import {
+  Clock,
+  ExternalLink,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
+import { SHOWROOM_INFO } from "@/data/lighting";
+import { ContactForm } from "@/components/contact/contact-form";
+
+export const metadata: Metadata = {
+  title: "Contact & Visit",
+  description:
+    "Visit the Final Touch lighting showroom in Dharga Town, Sri Lanka or message our lighting consultants for chandeliers, house LEDs, kitchen, mirror, and garden lighting.",
+};
+
+export default function ContactPage() {
+  const mapsUrl =
+    "https://www.google.com/maps/search/?api=1&query=Dharga+Town,+Sri+Lanka";
+
+  return (
+    <section className="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 lg:px-8 lg:pt-16">
+      <header className="mb-12 max-w-2xl space-y-2.5">
+        <p className="text-sm font-medium text-primary">
+          {SHOWROOM_INFO.town}, {SHOWROOM_INFO.country}
+        </p>
+        <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+          Visit or message our showroom.
+        </h1>
+        <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Drop into Final Touch in Dharga Town to compare fixtures switched on
+          live, or send your room details below for recommendations on
+          chandeliers, house LEDs, kitchen bars, mirror lights, and garden bollards.
+        </p>
+      </header>
+
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* Left Showroom Info Column */}
+        <div className="min-w-0 space-y-6 lg:col-span-5">
+          <div className="space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <div>
+              <p className="text-xs font-medium text-primary">Showroom</p>
+              <h2 className="mt-0.5 font-serif text-2xl font-semibold text-foreground">
+                Final Touch Lighting
+              </h2>
+            </div>
+
+            <div className="space-y-4 text-sm text-muted-foreground">
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
+                <div>
+                  <p className="font-medium text-foreground">
+                    {SHOWROOM_INFO.addressLine1}
+                  </p>
+                  <p className="text-xs">{SHOWROOM_INFO.addressLine2}</p>
+                  <p className="text-xs">{SHOWROOM_INFO.district}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Clock className="mt-0.5 size-4 shrink-0 text-primary" />
+                <div className="space-y-1">
+                  {SHOWROOM_INFO.hours.map((slot) => (
+                    <p key={slot.days} className="text-xs">
+                      <span className="font-medium text-foreground">
+                        {slot.days}:
+                      </span>{" "}
+                      {slot.time}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <Phone className="size-4 shrink-0 text-primary" />
+                <a
+                  href={`tel:+${SHOWROOM_INFO.whatsappNumber}`}
+                  className="font-mono text-sm font-medium text-foreground hover:text-primary"
+                >
+                  {SHOWROOM_INFO.phoneDisplay}
+                </a>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <Mail className="size-4 shrink-0 text-primary" />
+                <a
+                  href={`mailto:${SHOWROOM_INFO.email}`}
+                  className="text-sm text-foreground hover:text-primary"
+                >
+                  {SHOWROOM_INFO.email}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 border-t border-border/70 pt-5">
+              <a
+                href={`https://wa.me/${SHOWROOM_INFO.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                <MessageCircle className="size-3.5" />
+                WhatsApp Showroom
+              </a>
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50"
+              >
+                <span>Google Maps</span>
+                <ExternalLink className="size-3.5 text-primary" />
+              </a>
+            </div>
+          </div>
+
+          {/* Delivery Radius */}
+          <div className="space-y-3 rounded-2xl border border-border bg-card p-6">
+            <h3 className="font-serif text-xl font-semibold text-foreground">
+              Delivery &amp; Service Areas
+            </h3>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Same-day dispatch along the coastal belt and protective crating
+              for chandeliers islandwide:
+            </p>
+            <p className="text-xs font-medium leading-relaxed text-foreground">
+              {SHOWROOM_INFO.serviceAreas.join(" · ")}
+            </p>
+          </div>
+        </div>
+
+        {/* Right Interactive Form */}
+        <div className="min-w-0 lg:col-span-7">
+          <ContactForm />
+        </div>
+      </div>
+    </section>
+  );
+}
