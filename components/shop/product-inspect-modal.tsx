@@ -67,6 +67,10 @@ function InspectDialogContent({
             src={product.image}
             alt={product.name}
             fill
+            unoptimized={
+              product.image.startsWith("data:") ||
+              product.image.startsWith("/uploads/")
+            }
             sizes="(max-width: 768px) 100vw, 50vw"
             className={cn(
               "transition-all duration-300",

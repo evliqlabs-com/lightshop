@@ -7,27 +7,20 @@ import { LIGHTING_PRODUCTS, type LightingProduct } from "@/data/lighting";
 import { ProductCard } from "@/components/shop/product-card";
 import { ProductInspectModal } from "@/components/shop/product-inspect-modal";
 
-const FEATURED_IDS = [
-  "ft-chan-aurelia",
-  "ft-led-orange-pro",
-  "ft-kit-linear-brass",
-  "ft-mir-halo-arch",
-  "ft-gar-monsoon-bollard",
-  "ft-shade-fluted-sconce",
-];
-
-export function FeaturedProducts() {
+export function FeaturedProducts({
+  products = LIGHTING_PRODUCTS,
+}: {
+  products?: LightingProduct[];
+}) {
   const [inspecting, setInspecting] = React.useState<LightingProduct | null>(
     null,
   );
 
-  const featured = React.useMemo(
-    () =>
-      FEATURED_IDS.map((id) =>
-        LIGHTING_PRODUCTS.find((item) => item.id === id),
-      ).filter((item): item is LightingProduct => Boolean(item)),
-    [],
-  );
+  const featured = React.useMemo(() => {
+    const marked = products.filter((item) => item.featured);
+    if (marked.length > 0) return marked.slice(0, 6);
+    return products.slice(0, 6);
+  }, [products]);
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
@@ -44,7 +37,7 @@ export function FeaturedProducts() {
           href="/shop"
           className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50"
         >
-          <span>View Full Catalog ({LIGHTING_PRODUCTS.length})</span>
+          <span>View Full Catalog ({products.length})</span>
           <ArrowRight className="size-4 text-primary" />
         </Link>
       </div>

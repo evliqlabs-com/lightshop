@@ -2,7 +2,12 @@
 
 import * as React from "react";
 import { CheckCircle2, Send } from "lucide-react";
-import { LIGHTING_CATEGORIES, SHOWROOM_INFO } from "@/data/lighting";
+import {
+  LIGHTING_CATEGORIES,
+  SHOWROOM_INFO,
+  type LightingCategory,
+  type ShowroomInfo,
+} from "@/data/lighting";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { cn } from "@/lib/utils";
 
@@ -14,10 +19,16 @@ const PROJECT_TYPES = [
   "Garden & Outdoor Lighting",
 ];
 
-export function ContactForm() {
+export function ContactForm({
+  categories = LIGHTING_CATEGORIES,
+  showroom = SHOWROOM_INFO,
+}: {
+  categories?: LightingCategory[];
+  showroom?: ShowroomInfo;
+}) {
   const [name, setName] = React.useState("");
   const [phone, setPhone] = React.useState("");
-  const [town, setTown] = React.useState("Dharga Town");
+  const [town, setTown] = React.useState(showroom.town);
   const [projectType, setProjectType] = React.useState(PROJECT_TYPES[0]);
   const [selectedCategories, setSelectedCategories] = React.useState<string[]>([
     "Chandeliers",
@@ -35,7 +46,7 @@ export function ContactForm() {
   };
 
   const whatsappPreviewText = encodeURIComponent(
-    `Hello Final Touch (Dharga Town),\nName: ${name || "Customer"}\nPhone: ${phone || "N/A"}\nLocation: ${town}\nProject: ${projectType}\nInterests: ${selectedCategories.join(", ") || "General Lighting"}\nNotes: ${message || "Would like to visit the showroom or request a lighting quote."}`,
+    `Hello ${showroom.brandName} (${showroom.town}),\nName: ${name || "Customer"}\nPhone: ${phone || "N/A"}\nLocation: ${town}\nProject: ${projectType}\nInterests: ${selectedCategories.join(", ") || "General Lighting"}\nNotes: ${message || "Would like to visit the showroom or request a lighting quote."}`,
   );
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -77,7 +88,7 @@ export function ContactForm() {
 
         <div className="grid w-full grid-cols-1 gap-3 pt-1 sm:w-auto sm:grid-cols-2">
           <a
-            href={`https://wa.me/${SHOWROOM_INFO.whatsappNumber}?text=${whatsappPreviewText}`}
+            href={`https://wa.me/${showroom.whatsappNumber}?text=${whatsappPreviewText}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#188C43] px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#147638]"
@@ -110,9 +121,7 @@ export function ContactForm() {
           Tell us about your space.
         </h2>
         <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-          Share your room count, ceiling height, or house plans—our Dharga Town
-          team will suggest suitable fixtures from Orange Electric, Philips,
-          OSRAM, and EGLO.
+          Share your room count, ceiling height, or house plans
         </p>
       </div>
 
@@ -197,7 +206,7 @@ export function ContactForm() {
           Lighting Categories Needed
         </span>
         <div className="flex flex-wrap gap-2">
-          {LIGHTING_CATEGORIES.map((category) => {
+          {categories.map((category) => {
             const active = selectedCategories.includes(category.name);
             return (
               <button
@@ -245,7 +254,7 @@ export function ContactForm() {
         </button>
 
         <a
-          href={`https://wa.me/${SHOWROOM_INFO.whatsappNumber}?text=${whatsappPreviewText}`}
+          href={`https://wa.me/${showroom.whatsappNumber}?text=${whatsappPreviewText}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#188C43] px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#147638]"

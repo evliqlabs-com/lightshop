@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { BRAND_PARTNERS, SHOWROOM_INFO } from "@/data/lighting";
 import { BrandTicker } from "@/components/sections/brand-ticker";
 import { GoogleReviews } from "@/components/sections/google-reviews";
 import { ShowroomCta } from "@/components/sections/showroom-cta";
 import { BrandLogo } from "@/components/ui/brand-logos";
+import { getSiteStore } from "@/lib/site-store";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -53,7 +53,9 @@ const SHOWROOM_STEPS = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const store = await getSiteStore();
+
   return (
     <>
       {/* Hero Intro */}
@@ -61,7 +63,8 @@ export default function AboutPage() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="min-w-0 space-y-5 lg:col-span-6">
             <p className="text-sm font-medium text-primary">
-              About Final Touch · {SHOWROOM_INFO.town}, Sri Lanka
+              About {store.showroom.brandName} · {store.showroom.town},{" "}
+              {store.showroom.country}
             </p>
 
             <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl">
@@ -69,18 +72,21 @@ export default function AboutPage() {
             </h1>
 
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Based in Dharga Town, Sri Lanka,{" "}
-              <strong className="font-medium text-foreground">Final Touch</strong>{" "}
+              Based in {store.showroom.town}, {store.showroom.country},{" "}
+              <strong className="font-medium text-foreground">
+                {store.showroom.brandName}
+              </strong>{" "}
               was built so homeowners, architects, and builders along our coastal
               belt can experience chandeliers, house LEDs, kitchen bars, mirror
               lights, and outdoor garden fixtures switched on side by side.
             </p>
 
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Whether you are finishing a family residence in Dharga Town,
-              upgrading a kitchen in Aluthgama, or illuminating a villa garden
-              in Bentota or Beruwala, we pair lasting design with Sri Lankan
-              grid protection and coastal weather durability.
+              Whether you are finishing a family residence in{" "}
+              {store.showroom.town}, upgrading a kitchen in Aluthgama, or
+              illuminating a villa garden in Bentota or Beruwala, we pair
+              lasting design with Sri Lankan grid protection and coastal weather
+              durability.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -115,7 +121,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <BrandTicker />
+      <BrandTicker brands={store.brands} />
 
       {/* 3 Layers of Light */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
@@ -163,14 +169,19 @@ export default function AboutPage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {BRAND_PARTNERS.map((brand) => (
+            {store.brands.map((brand) => (
               <div
                 key={brand.id}
                 className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5"
               >
                 <div>
                   <div className="mb-3">
-                    <BrandLogo brandId={brand.id} className="h-7" />
+                    <BrandLogo
+                      brandId={brand.id}
+                      brandName={brand.name}
+                      logoUrl={brand.logoUrl}
+                      className="h-7"
+                    />
                   </div>
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     {brand.specialty}
@@ -192,7 +203,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mb-10 space-y-1.5">
           <p className="text-sm font-medium text-primary">
-            Visit Dharga Town
+            Visit {store.showroom.town}
           </p>
           <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             From ceiling wiring to final switch-on.
@@ -219,9 +230,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <GoogleReviews />
+      <GoogleReviews initialReviews={store.reviews} showroom={store.showroom} />
 
-      <ShowroomCta />
+      <ShowroomCta showroom={store.showroom} />
     </>
   );
 }

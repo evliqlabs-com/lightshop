@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ShortlistDrawer } from "@/components/layout/shortlist-drawer";
 import { FloatingContactDock } from "@/components/layout/floating-contact-dock";
+import { getSiteStore } from "@/lib/site-store";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -50,11 +51,13 @@ export const metadata: Metadata = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const store = await getSiteStore();
+
   return (
     <html
       lang="en"
@@ -64,9 +67,9 @@ export default function RootLayout({
         <ShortlistProvider>
           <SiteHeader />
           <main className="flex-1 overflow-x-clip">{children}</main>
-          <SiteFooter />
-          <ShortlistDrawer />
-          <FloatingContactDock />
+          <SiteFooter categories={store.categories} showroom={store.showroom} />
+          <ShortlistDrawer showroom={store.showroom} />
+          <FloatingContactDock showroom={store.showroom} />
         </ShortlistProvider>
       </body>
     </html>

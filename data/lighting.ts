@@ -1,12 +1,6 @@
 import type { PendantLamp } from "@/components/ui/pendant-lamp-rail";
 
-export type LightingCategorySlug =
-  | "chandeliers"
-  | "led-ceiling"
-  | "light-shades"
-  | "kitchen-lights"
-  | "mirror-lights"
-  | "garden-lights";
+export type LightingCategorySlug = string;
 
 export interface LightingCategory {
   slug: LightingCategorySlug;
@@ -27,6 +21,7 @@ export interface BrandPartner {
   specialty: string;
   warranty: string;
   tier: "Flagship Partner" | "Authorized Distributor" | "Architectural Line";
+  logoUrl?: string;
 }
 
 export interface LightingProduct {
@@ -44,12 +39,36 @@ export interface LightingProduct {
   image: string;
   badge?: string;
   isCutout?: boolean;
+  featured?: boolean;
   inShowroom: boolean;
   description: string;
   applications: string[];
 }
 
-export const SHOWROOM_INFO = {
+export interface ShowroomHoursSlot {
+  days: string;
+  time: string;
+}
+
+export interface ShowroomInfo {
+  brandName: string;
+  tagline: string;
+  town: string;
+  district: string;
+  country: string;
+  addressLine1: string;
+  addressLine2: string;
+  plusCode: string;
+  phoneDisplay: string;
+  whatsappNumber: string;
+  email: string;
+  googleReviewsUrl: string;
+  googleWriteReviewUrl: string;
+  hours: ShowroomHoursSlot[];
+  serviceAreas: string[];
+}
+
+export const SHOWROOM_INFO: ShowroomInfo = {
   brandName: "Final Touch",
   tagline: "Architectural & Home Lighting Atelier",
   town: "Dharga Town",
@@ -156,7 +175,6 @@ export const HERO_PENDANT_LAMPS: PendantLamp[] = [
   {
     id: "enamel-dome-forest",
     name: "Noir & Emerald Enamel Dome",
-    tag: "LKR 24,500",
     drop: 0.62,
     glow: "#F7C57A",
     description:
@@ -170,7 +188,6 @@ export const HERO_PENDANT_LAMPS: PendantLamp[] = [
   {
     id: "crystal-globe-clear",
     name: "Hand-Blown Brass & Glass Globe",
-    tag: "LKR 29,800",
     drop: 0.9,
     glow: "#FFD591",
     description:
@@ -184,7 +201,6 @@ export const HERO_PENDANT_LAMPS: PendantLamp[] = [
   {
     id: "kitchen-cone-brass",
     name: "Brushed Brass Island Cone",
-    tag: "LKR 32,000",
     drop: 0.74,
     glow: "#F5B962",
     description:
@@ -198,7 +214,6 @@ export const HERO_PENDANT_LAMPS: PendantLamp[] = [
   {
     id: "rattan-weave-tropical",
     name: "Ceylon Rattan Bell Shade",
-    tag: "LKR 21,500",
     drop: 1.0,
     glow: "#F0AE5B",
     description:
@@ -212,7 +227,6 @@ export const HERO_PENDANT_LAMPS: PendantLamp[] = [
   {
     id: "washi-lantern-sphere",
     name: "Soft Diffused Lantern Sphere",
-    tag: "LKR 18,500",
     drop: 0.68,
     glow: "#FFE4B5",
     description:
@@ -226,7 +240,6 @@ export const HERO_PENDANT_LAMPS: PendantLamp[] = [
   {
     id: "concrete-ash-cone",
     name: "Cast Ash Concrete Pendant",
-    tag: "LKR 34,500",
     drop: 0.86,
     glow: "#F9CE8C",
     description:
@@ -240,7 +253,6 @@ export const HERO_PENDANT_LAMPS: PendantLamp[] = [
   {
     id: "fluted-opal-vanity",
     name: "Fluted Opal Glass Drop",
-    tag: "LKR 26,000",
     drop: 0.58,
     glow: "#FFE1AF",
     description:
@@ -254,7 +266,6 @@ export const HERO_PENDANT_LAMPS: PendantLamp[] = [
   {
     id: "copper-bell-atelier",
     name: "Spun Copper Atelier Bell",
-    tag: "LKR 48,500",
     drop: 0.8,
     glow: "#F7B668",
     description:
@@ -357,6 +368,7 @@ export const LIGHTING_PRODUCTS: LightingProduct[] = [
     warranty: "2-Year Showroom Warranty",
     image: "/images/chandelier-brass.jpg",
     badge: "Showroom Flagship",
+    featured: true,
     inShowroom: true,
     description:
       "Sculptural floating rings with precision-faceted K9 crystal prisms. Switch effortlessly between warm amber dinner light and crisp daylight ambiance.",
@@ -415,6 +427,7 @@ export const LIGHTING_PRODUCTS: LightingProduct[] = [
     warranty: "3-Year Orange Electric Warranty",
     image: "/images/led-ceiling-living.jpg",
     badge: "Best Seller",
+    featured: true,
     inShowroom: true,
     description:
       "Deep-set honeycomb baffle prevents ceiling glare while built-in 2.5kV surge protection guards against Sri Lankan grid fluctuations.",
@@ -490,6 +503,7 @@ export const LIGHTING_PRODUCTS: LightingProduct[] = [
     dimensions: "12 × 34 × 11 cm",
     warranty: "2-Year Warranty",
     image: "/images/wall-sconce-brass.jpg",
+    featured: true,
     inShowroom: true,
     description:
       "Vertical ribbed glass shade casting soft architectural up-and-down light scallops across feature walls and bedside headboards.",
@@ -529,6 +543,7 @@ export const LIGHTING_PRODUCTS: LightingProduct[] = [
     warranty: "2-Year Warranty",
     image: "/images/kitchen-island-light.jpg",
     badge: "Designer Pick",
+    featured: true,
     inShowroom: true,
     description:
       "Precision micro-prismatic diffuser bathes marble and quartz kitchen islands in crisp, color-accurate light without harsh reflections.",
@@ -566,6 +581,7 @@ export const LIGHTING_PRODUCTS: LightingProduct[] = [
     warranty: "3-Year Panasonic Warranty",
     image: "/images/mirror-vanity-light.jpg",
     badge: "Touch + Anti-Fog",
+    featured: true,
     inShowroom: true,
     description:
       "Shadowless perimeter halo mirror with built-in demister pad and stepless touch dimming from flattering 3000K morning glow to 6000K makeup light.",
@@ -603,6 +619,7 @@ export const LIGHTING_PRODUCTS: LightingProduct[] = [
     warranty: "3-Year Coastal Weather Warranty",
     image: "/images/garden-bollard-light.jpg",
     badge: "IP65 Coastal Rated",
+    featured: true,
     inShowroom: true,
     description:
       "Corrosion-resistant die-cast aluminium garden bollard with anti-glare downward louvres designed for coastal rain and salt air.",

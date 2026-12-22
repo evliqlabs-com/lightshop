@@ -6,9 +6,9 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
-import { SHOWROOM_INFO } from "@/data/lighting";
 import { ContactForm } from "@/components/contact/contact-form";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { getSiteStore } from "@/lib/site-store";
 
 export const metadata: Metadata = {
   title: "Contact & Visit",
@@ -16,23 +16,28 @@ export const metadata: Metadata = {
     "Visit the Final Touch lighting showroom in Dharga Town, Sri Lanka or message our lighting consultants for chandeliers, house LEDs, kitchen, mirror, and garden lighting.",
 };
 
-export default function ContactPage() {
-  const mapsUrl =
-    "https://www.google.com/maps/search/?api=1&query=Dharga+Town,+Sri+Lanka";
+export default async function ContactPage() {
+  const store = await getSiteStore();
+  const { showroom, categories } = store;
+
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${showroom.brandName}, ${showroom.town}, ${showroom.country}`,
+  )}`;
 
   return (
     <section className="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 lg:px-8 lg:pt-16">
       <header className="mb-12 max-w-2xl space-y-2.5">
         <p className="text-sm font-medium text-primary">
-          {SHOWROOM_INFO.town}, {SHOWROOM_INFO.country}
+          {showroom.town}, {showroom.country}
         </p>
         <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
           Visit or message our showroom.
         </h1>
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Drop into Final Touch in Dharga Town to compare fixtures switched on
-          live, or send your room details below for recommendations on
-          chandeliers, house LEDs, kitchen bars, mirror lights, and garden bollards.
+          Drop into {showroom.brandName} in {showroom.town} to compare fixtures
+          switched on live, or send your room details below for recommendations
+          on chandeliers, house LEDs, kitchen bars, mirror lights, and garden
+          bollards.
         </p>
       </header>
 
@@ -43,7 +48,7 @@ export default function ContactPage() {
             <div>
               <p className="text-xs font-medium text-primary">Showroom</p>
               <h2 className="mt-0.5 font-serif text-2xl font-semibold text-foreground">
-                Final Touch Lighting
+                {showroom.brandName} Lighting
               </h2>
             </div>
 
@@ -52,17 +57,17 @@ export default function ContactPage() {
                 <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
                 <div>
                   <p className="font-medium text-foreground">
-                    {SHOWROOM_INFO.addressLine1}
+                    {showroom.addressLine1}
                   </p>
-                  <p className="text-xs">{SHOWROOM_INFO.addressLine2}</p>
-                  <p className="text-xs">{SHOWROOM_INFO.district}</p>
+                  <p className="text-xs">{showroom.addressLine2}</p>
+                  <p className="text-xs">{showroom.district}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <Clock className="mt-0.5 size-4 shrink-0 text-primary" />
                 <div className="space-y-1">
-                  {SHOWROOM_INFO.hours.map((slot) => (
+                  {showroom.hours.map((slot) => (
                     <p key={slot.days} className="text-xs">
                       <span className="font-medium text-foreground">
                         {slot.days}:
@@ -76,27 +81,27 @@ export default function ContactPage() {
               <div className="flex items-center gap-3">
                 <Phone className="size-4 shrink-0 text-primary" />
                 <a
-                  href={`tel:+${SHOWROOM_INFO.whatsappNumber}`}
+                  href={`tel:+${showroom.whatsappNumber}`}
                   className="font-mono text-sm font-medium text-foreground hover:text-primary"
                 >
-                  {SHOWROOM_INFO.phoneDisplay}
+                  {showroom.phoneDisplay}
                 </a>
               </div>
 
               <div className="flex items-center gap-3">
                 <Mail className="size-4 shrink-0 text-primary" />
                 <a
-                  href={`mailto:${SHOWROOM_INFO.email}`}
+                  href={`mailto:${showroom.email}`}
                   className="text-sm text-foreground hover:text-primary"
                 >
-                  {SHOWROOM_INFO.email}
+                  {showroom.email}
                 </a>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-2.5 border-t border-border/70 pt-5">
               <a
-                href={`https://wa.me/${SHOWROOM_INFO.whatsappNumber}`}
+                href={`https://wa.me/${showroom.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-[#188C43] px-4 py-2.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#147638]"
@@ -126,14 +131,14 @@ export default function ContactPage() {
               for chandeliers islandwide:
             </p>
             <p className="text-xs font-medium leading-relaxed text-foreground">
-              {SHOWROOM_INFO.serviceAreas.join(" · ")}
+              {showroom.serviceAreas.join(" · ")}
             </p>
           </div>
         </div>
 
         {/* Right Interactive Form */}
         <div className="min-w-0 lg:col-span-7">
-          <ContactForm />
+          <ContactForm categories={categories} showroom={showroom} />
         </div>
       </div>
     </section>

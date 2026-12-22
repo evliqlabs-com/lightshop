@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import { ExternalLink, MessageSquarePlus, Star } from "lucide-react";
-import { SHOWROOM_INFO } from "@/data/lighting";
+import { SHOWROOM_INFO, type ShowroomInfo } from "@/data/lighting";
 import {
   VERIFIED_GOOGLE_REVIEWS,
+  type GoogleReviewItem,
   type GoogleReviewsPayload,
 } from "@/data/reviews";
 import { cn } from "@/lib/utils";
@@ -67,25 +68,35 @@ function StarRow({
 interface GoogleReviewsProps {
   /** Max reviews to display (e.g. 3 on homepage, omitted on About Us to show all). */
   limit?: number;
+  initialReviews?: GoogleReviewItem[];
+  showroom?: ShowroomInfo;
   className?: string;
 }
 
-const INITIAL_PAYLOAD: GoogleReviewsPayload = {
-  source:
-    VERIFIED_GOOGLE_REVIEWS.length > 0
-      ? "curated_real_reviews"
-      : "unconfigured",
-  businessName: "Final Touch",
-  rating: VERIFIED_GOOGLE_REVIEWS.length > 0 ? 5.0 : null,
-  userRatingCount:
-    VERIFIED_GOOGLE_REVIEWS.length > 0 ? VERIFIED_GOOGLE_REVIEWS.length : null,
-  viewReviewsUrl: SHOWROOM_INFO.googleReviewsUrl,
-  writeReviewUrl: SHOWROOM_INFO.googleWriteReviewUrl,
-  reviews: VERIFIED_GOOGLE_REVIEWS,
-};
+export function GoogleReviews({
+  limit,
+  initialReviews = VERIFIED_GOOGLE_REVIEWS,
+  showroom = SHOWROOM_INFO,
+  className,
+}: GoogleReviewsProps) {
+  const initialRating = React.useMemo(() => {
+    if (initialReviews.length === 0) return null;
+    const avg =
+      initialReviews.reduce((sum, item) => sum + item.rating, 0) /
+      initialReviews.length;
+    return Number(avg.toFixed(1));
+  }, [initialReviews]);
 
-export function GoogleReviews({ limit, className }: GoogleReviewsProps) {
-  const [data, setData] = React.useState<GoogleReviewsPayload>(INITIAL_PAYLOAD);
+  const [data, setData] = React.useState<GoogleReviewsPayload>(() => ({
+    source:
+      initialReviews.length > 0 ? "curated_real_reviews" : "unconfigured",
+    businessName: showroom.brandName,
+    rating: initialRating,
+    userRatingCount: initialReviews.length > 0 ? initialReviews.length : null,
+    viewReviewsUrl: showroom.googleReviewsUrl,
+    writeReviewUrl: showroom.googleWriteReviewUrl,
+    reviews: initialReviews,
+  }));
 
   React.useEffect(() => {
     let active = true;

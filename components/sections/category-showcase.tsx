@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { LIGHTING_CATEGORIES } from "@/data/lighting";
+import { LIGHTING_CATEGORIES, type LightingCategory } from "@/data/lighting";
 import { DepartmentLogoCarousel } from "@/components/ui/department-emblems";
 import { NotchedShowcaseCard } from "@/components/ui/notched-showcase-card";
 
-export function CategoryShowcase() {
+export function CategoryShowcase({
+  categories = LIGHTING_CATEGORIES,
+}: {
+  categories?: LightingCategory[];
+}) {
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
       <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-10 md:flex-row md:items-end">
@@ -48,7 +52,7 @@ export function CategoryShowcase() {
 
       {/* 6 Lighting Department Notched Cards */}
       <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
-        {LIGHTING_CATEGORIES.map((category) => (
+        {categories.map((category) => (
           <NotchedShowcaseCard
             key={category.slug}
             href={`/shop?category=${category.slug}`}

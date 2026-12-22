@@ -1,9 +1,8 @@
 import {
-  VERIFIED_GOOGLE_REVIEWS,
   type GoogleReviewItem,
   type GoogleReviewsPayload,
 } from "@/data/reviews";
-import { SHOWROOM_INFO } from "@/data/lighting";
+import { readUncachedSiteStore } from "@/lib/site-store";
 
 interface PlacesTextSearchResponse {
   places?: Array<{
@@ -37,13 +36,18 @@ interface PlacesDetailsResponse {
   }>;
 }
 
-function buildWriteReviewUrl(placeId?: string | null): string {
+function buildWriteReviewUrl(
+  fallbackUrl: string,
+  placeId?: string | null,
+): string {
   const configuredPlaceId =
-    placeId || process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID || process.env.GOOGLE_PLACE_ID;
+    placeId ||
+    process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID ||
+    process.env.GOOGLE_PLACE_ID;
   if (configuredPlaceId) {
     return `https://search.google.com/local/writereview?placeid=${encodeURIComponent(configuredPlaceId)}`;
   }
-  return SHOWROOM_INFO.googleWriteReviewUrl;
+  return fallbackUrl;
 }
 
 function sortBestReviews(reviews: GoogleReviewItem[]): GoogleReviewItem[] {
@@ -55,7 +59,10 @@ function sortBestReviews(reviews: GoogleReviewItem[]): GoogleReviewItem[] {
   });
 }
 
-async function resolvePlaceId(apiKey: string): Promise<string | null> {
+async function resolvePlaceId(
+  apiKey: string,
+  query: string,
+): Promise<string | null> {
   if (process.env.GOOGLE_PLACE_ID) {
     return process.env.GOOGLE_PLACE_ID;
   }
@@ -68,7 +75,7 @@ async function resolvePlaceId(apiKey: string): Promise<string | null> {
       "X-Goog-FieldMask": "places.id,places.displayName",
     },
     body: JSON.stringify({
-      textQuery: "Final Touch Mathugama Road Dharga Town Sri Lanka",
+      textQuery: query,
       maxResultCount: 1,
     }),
     cache: "no-store",
@@ -80,11 +87,13 @@ async function resolvePlaceId(apiKey: string): Promise<string | null> {
 }
 
 export async function fetchLiveGoogleReviews(): Promise<GoogleReviewsPayload> {
+  const store = await readUncachedSiteStore();
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
 
   if (apiKey) {
     try {
-      const placeId = await resolvePlaceId(apiKey);
+      const query = `${store.showroom.brandName} ${store.showroom.addressLine1} ${store.showroom.country}`;
+      const placeId = await resolvePlaceId(apiKey, query);
       if (placeId) {
         const res = await fetch(
           `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`,
@@ -117,46 +126,49 @@ export async function fetchLiveGoogleReviews(): Promise<GoogleReviewsPayload> {
           return {
             source: "google_places_api",
             placeId: data.id ?? placeId,
-            businessName: data.displayName?.text ?? "Final Touch",
+            businessName: data.displayName?.text ?? store.showroom.brandName,
             rating: typeof data.rating === "number" ? data.rating : null,
             userRatingCount:
               typeof data.userRatingCount === "number"
                 ? data.userRatingCount
                 : null,
             viewReviewsUrl:
-              data.googleMapsUri ?? SHOWROOM_INFO.googleReviewsUrl,
-            writeReviewUrl: buildWriteReviewUrl(data.id ?? placeId),
+              data.googleMapsUri ?? store.showroom.googleReviewsUrl,
+            writeReviewUrl: buildWriteReviewUrl(
+              store.showroom.googleWriteReviewUrl,
+              data.id ?? placeId,
+            ),
             reviews: sortBestReviews(mapped),
           };
         }
       }
     } catch {
-      // Fall through cleanly to verified fallback or unconfigured state
+      // Fall through cleanly to store reviews
     }
   }
 
-  if (VERIFIED_GOOGLE_REVIEWS.length > 0) {
+  if (store.reviews.length > 0) {
     const avg =
-      VERIFIED_GOOGLE_REVIEWS.reduce((sum, item) => sum + item.rating, 0) /
-      VERIFIED_GOOGLE_REVIEWS.length;
+      store.reviews.reduce((sum, item) => sum + item.rating, 0) /
+      store.reviews.length;
     return {
       source: "curated_real_reviews",
-      businessName: "Final Touch",
+      businessName: store.showroom.brandName,
       rating: Number(avg.toFixed(1)),
-      userRatingCount: VERIFIED_GOOGLE_REVIEWS.length,
-      viewReviewsUrl: SHOWROOM_INFO.googleReviewsUrl,
-      writeReviewUrl: buildWriteReviewUrl(),
-      reviews: VERIFIED_GOOGLE_REVIEWS,
+      userRatingCount: store.reviews.length,
+      viewReviewsUrl: store.showroom.googleReviewsUrl,
+      writeReviewUrl: buildWriteReviewUrl(store.showroom.googleWriteReviewUrl),
+      reviews: store.reviews,
     };
   }
 
   return {
     source: "unconfigured",
-    businessName: "Final Touch",
+    businessName: store.showroom.brandName,
     rating: null,
     userRatingCount: null,
-    viewReviewsUrl: SHOWROOM_INFO.googleReviewsUrl,
-    writeReviewUrl: buildWriteReviewUrl(),
+    viewReviewsUrl: store.showroom.googleReviewsUrl,
+    writeReviewUrl: buildWriteReviewUrl(store.showroom.googleWriteReviewUrl),
     reviews: [],
   };
 }

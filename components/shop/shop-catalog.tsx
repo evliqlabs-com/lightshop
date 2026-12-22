@@ -7,6 +7,8 @@ import {
   BRAND_PARTNERS,
   LIGHTING_CATEGORIES,
   LIGHTING_PRODUCTS,
+  type BrandPartner,
+  type LightingCategory,
   type LightingCategorySlug,
   type LightingProduct,
 } from "@/data/lighting";
@@ -16,7 +18,15 @@ import { cn } from "@/lib/utils";
 
 type SortOption = "featured" | "price-asc" | "price-desc";
 
-export function ShopCatalog() {
+export function ShopCatalog({
+  products = LIGHTING_PRODUCTS,
+  categories = LIGHTING_CATEGORIES,
+  brands = BRAND_PARTNERS,
+}: {
+  products?: LightingProduct[];
+  categories?: LightingCategory[];
+  brands?: BrandPartner[];
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const urlCategory = searchParams.get("category") as
@@ -24,7 +34,7 @@ export function ShopCatalog() {
     | null;
 
   const selectedCategory: LightingCategorySlug | "all" =
-    urlCategory && LIGHTING_CATEGORIES.some((c) => c.slug === urlCategory)
+    urlCategory && categories.some((c) => c.slug === urlCategory)
       ? urlCategory
       : "all";
 
@@ -52,13 +62,13 @@ export function ShopCatalog() {
     handleCategoryChange("all");
   };
 
-  const activeCategoryMeta = LIGHTING_CATEGORIES.find(
+  const activeCategoryMeta = categories.find(
     (c) => c.slug === selectedCategory,
   );
 
   const filteredProducts = React.useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = LIGHTING_PRODUCTS.filter((product) => {
+    const list = products.filter((product) => {
       if (selectedCategory !== "all" && product.category !== selectedCategory) {
         return false;
       }
@@ -83,21 +93,22 @@ export function ShopCatalog() {
       return [...list].sort((a, b) => b.priceLkr - a.priceLkr);
     }
     return list;
-  }, [selectedCategory, selectedBrand, selectedKelvin, query, sortBy]);
+  }, [products, selectedCategory, selectedBrand, selectedKelvin, query, sortBy]);
 
   const kelvinOptions = [
     "2700K Warm",
     "3000K Warm White",
     "4000K Neutral",
+    "6500K Daylight",
     "Tri-Tone CCT",
   ];
 
   const availableBrands = React.useMemo(
     () =>
-      BRAND_PARTNERS.filter((brand) =>
-        LIGHTING_PRODUCTS.some((p) => p.brand === brand.name),
+      brands.filter((brand) =>
+        products.some((p) => p.brand === brand.name),
       ),
-    [],
+    [brands, products],
   );
 
   return (
@@ -116,11 +127,11 @@ export function ShopCatalog() {
         >
           <span>All Lighting</span>
           <span className="font-mono text-[11px] opacity-80">
-            {LIGHTING_PRODUCTS.length}
+            {products.length}
           </span>
         </button>
 
-        {LIGHTING_CATEGORIES.map((category) => {
+        {categories.map((category) => {
           const active = selectedCategory === category.slug;
           return (
             <button
@@ -137,7 +148,7 @@ export function ShopCatalog() {
               <span>{category.shortLabel}</span>
               <span className="font-mono text-[11px] opacity-80">
                 {
-                  LIGHTING_PRODUCTS.filter((p) => p.category === category.slug)
+                  products.filter((p) => p.category === category.slug)
                     .length
                 }
               </span>

@@ -1,11 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { SHOWROOM_INFO } from "@/data/lighting";
+import { SHOWROOM_INFO, type ShowroomInfo } from "@/data/lighting";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
-export function ShowroomCta() {
-  const whatsappHref = `https://wa.me/${SHOWROOM_INFO.whatsappNumber}?text=${encodeURIComponent(
-    "Hello Final Touch (Dharga Town), I would like to schedule a showroom visit or request lighting guidance for my home.",
+export function ShowroomCta({
+  showroom = SHOWROOM_INFO,
+}: {
+  showroom?: ShowroomInfo;
+}) {
+  const whatsappHref = `https://wa.me/${showroom.whatsappNumber}?text=${encodeURIComponent(
+    `Hello ${showroom.brandName} (${showroom.town}), I would like to schedule a showroom visit or request lighting guidance for my home.`,
   )}`;
 
   return (
@@ -14,7 +18,7 @@ export function ShowroomCta() {
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="min-w-0 space-y-4 lg:col-span-7">
             <p className="text-sm font-medium text-primary">
-              Final Touch · {SHOWROOM_INFO.town}, Sri Lanka
+              {showroom.brandName} · {showroom.town}, {showroom.country}
             </p>
             <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[42px]">
               Bring your house plan. Leave with every room lit right.

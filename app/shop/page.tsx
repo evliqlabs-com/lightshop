@@ -2,6 +2,7 @@ import * as React from "react";
 import type { Metadata } from "next";
 import { ShopCatalog } from "@/components/shop/shop-catalog";
 import { BrandTicker } from "@/components/sections/brand-ticker";
+import { getSiteStore } from "@/lib/site-store";
 
 export const metadata: Metadata = {
   title: "Shop Lighting",
@@ -22,13 +23,15 @@ function ShopFallback() {
   );
 }
 
-export default function ShopPage() {
+export default async function ShopPage() {
+  const store = await getSiteStore();
+
   return (
     <>
       <section className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pt-16">
         <header className="mb-10 max-w-2xl space-y-2.5 border-b border-border/70 pb-8">
           <p className="text-sm font-medium text-primary">
-            Final Touch · Dharga Town
+            {store.showroom.brandName} · {store.showroom.town}
           </p>
           <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
             Lighting Collection
@@ -41,11 +44,15 @@ export default function ShopPage() {
         </header>
 
         <React.Suspense fallback={<ShopFallback />}>
-          <ShopCatalog />
+          <ShopCatalog
+            products={store.products}
+            categories={store.categories}
+            brands={store.brands}
+          />
         </React.Suspense>
       </section>
 
-      <BrandTicker />
+      <BrandTicker brands={store.brands} />
     </>
   );
 }

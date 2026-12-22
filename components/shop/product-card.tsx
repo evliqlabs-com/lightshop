@@ -45,6 +45,10 @@ export function ProductCard({ product, onInspect }: ProductCardProps) {
           src={product.image}
           alt={product.name}
           fill
+          unoptimized={
+            product.image.startsWith("data:") ||
+            product.image.startsWith("/uploads/")
+          }
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
           className={cn(
             "transition-transform duration-700 group-hover:scale-105",

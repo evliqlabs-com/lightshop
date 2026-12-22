@@ -1,8 +1,13 @@
-import { BRAND_PARTNERS } from "@/data/lighting";
+import { BRAND_PARTNERS, type BrandPartner } from "@/data/lighting";
 import { BrandLogo } from "@/components/ui/brand-logos";
 
-export function BrandTicker() {
-  const trackItems = [...BRAND_PARTNERS, ...BRAND_PARTNERS];
+export function BrandTicker({
+  brands = BRAND_PARTNERS,
+}: {
+  brands?: BrandPartner[];
+}) {
+  if (brands.length === 0) return null;
+  const trackItems = [...brands, ...brands];
 
   return (
     <section
@@ -31,7 +36,12 @@ export function BrandTicker() {
               key={`${brand.id}-${index}`}
               className="flex shrink-0 items-center justify-center opacity-85 transition-opacity duration-300 hover:opacity-100"
             >
-              <BrandLogo brandId={brand.id} className="h-7 sm:h-9" />
+              <BrandLogo
+                brandId={brand.id}
+                brandName={brand.name}
+                logoUrl={brand.logoUrl}
+                className="h-7 sm:h-9"
+              />
             </div>
           ))}
         </div>

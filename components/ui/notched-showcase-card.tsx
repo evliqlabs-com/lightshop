@@ -48,6 +48,7 @@ export function NotchedShowcaseCard({
           src={image}
           alt={title}
           fill
+          unoptimized={image.startsWith("data:") || image.startsWith("/uploads/")}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />

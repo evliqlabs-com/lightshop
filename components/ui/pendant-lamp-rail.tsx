@@ -45,6 +45,9 @@ export interface PendantLampRailProps extends React.ComponentProps<"section"> {
   onActiveChange?: (index: number | null) => void;
   onOpenChange?: (index: number | null) => void;
   labels?: PendantLampRailLabels;
+  enableDetail?: boolean;
+  /** Optional brand lockup rendered inside the light wash below the pendants. */
+  showcaseSlot?: React.ReactNode;
 }
 
 const ASPECT = 2 / 3;
@@ -231,6 +234,8 @@ export function PendantLampRail({
   onActiveChange,
   onOpenChange,
   labels = DEFAULT_LABELS,
+  enableDetail = true,
+  showcaseSlot,
   className,
   onPointerLeave,
   ...rest
@@ -464,6 +469,7 @@ export function PendantLampRail({
   }, [playing, reduced, openIndex, count, interval, size.width, choose, active]);
 
   const open = React.useCallback((index: number) => {
+    if (!enableDetail) return;
     const from = document.activeElement;
     opener.current = from instanceof HTMLElement && from !== document.body ? from : null;
     setDarkStage(Boolean(stageRef.current?.closest(".dark")));
@@ -471,7 +477,7 @@ export function PendantLampRail({
     choose(index);
     setOpenIndex(index);
     live.current.onOpenChange?.(index);
-  }, [choose, stop]);
+  }, [choose, enableDetail, stop]);
 
   const closeDetail = React.useCallback(() => {
     const index = live.current.openIndex;
@@ -606,6 +612,10 @@ export function PendantLampRail({
     }
     if (cancelled || p.moved || p.index < 0) return;
     stop();
+    if (!enableDetail) {
+      choose(p.index, (p.index % 2 ? 1 : -1) * 14);
+      return;
+    }
     if (p.kind !== "mouse" && live.current.active !== p.index) choose(p.index);
     else pendingOpen.current = p.index;
   };
@@ -728,7 +738,7 @@ export function PendantLampRail({
                 ["--lamp-glow" as string]: item.glow,
               }}
               onFocus={() => { setFocusIndex(i); if (pointer.current.id < 0) { stop(); choose(i); } }}
-              onClick={(event) => { const pending = pendingOpen.current; pendingOpen.current = -1; if (event.detail === 0 || pending === i) open(i); }}
+              onClick={(event) => { const pending = pendingOpen.current; pendingOpen.current = -1; if (!enableDetail) { stop(); choose(i, (i % 2 ? 1 : -1) * 14); return; } if (event.detail === 0 || pending === i) open(i); }}
             >
               <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 rounded-b-[4px] rounded-t-[2px]" style={{ width: adapterW, height: geo.adapter, background: METAL_X, boxShadow: "0 2px 4px color-mix(in oklab, var(--color-foreground) 20%, transparent)" }}>
                 <span className="absolute inset-x-[18%] top-[30%] h-px bg-white/45" />
@@ -768,7 +778,13 @@ export function PendantLampRail({
         </div>
       )}
 
-      <div className="relative z-10 flex flex-col items-center gap-3 px-6 pb-8 pt-3 text-center">
+      {showcaseSlot && (
+        <div className="relative z-10 px-4 pt-1 pb-2 text-center">
+          {showcaseSlot}
+        </div>
+      )}
+
+      <div className="relative z-10 flex flex-col items-center gap-3 px-6 pb-8 pt-2 text-center sm:pb-10">
         <div id={`${uid}-caption`} aria-live="polite" className="min-h-[4.25rem]">
           <p className="text-sm font-medium">
             {current ? current.name : caption}
@@ -776,21 +792,25 @@ export function PendantLampRail({
           </p>
           {current?.description && <p className="mx-auto mt-1 max-w-[46ch] text-balance text-[13px] leading-relaxed text-muted-foreground">{current.description}</p>}
         </div>
-        <div className="flex w-full flex-col items-center gap-3 sm:grid sm:grid-cols-[1fr_auto_1fr]">
-          <span aria-hidden="true" className="hidden sm:block" />
-          <div className="sm:justify-self-center">{action}</div>
-          <div className="sm:justify-self-start">
-            {current && litIndex !== null && (
-              <button type="button" data-open onClick={() => open(litIndex)} aria-label={`${labels.open}: ${current.name}`} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--lamp-accent)]" />
-                {labels.open}
-              </button>
-            )}
+        {enableDetail ? (
+          <div className="flex w-full flex-col items-center gap-3 sm:grid sm:grid-cols-[1fr_auto_1fr]">
+            <span aria-hidden="true" className="hidden sm:block" />
+            <div className="sm:justify-self-center">{action}</div>
+            <div className="sm:justify-self-start">
+              {current && litIndex !== null && (
+                <button type="button" data-open onClick={() => open(litIndex)} aria-label={`${labels.open}: ${current.name}`} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--lamp-accent)]" />
+                  {labels.open}
+                </button>
+              )}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="flex w-full justify-center">{action}</div>
+        )}
       </div>
 
-      {openIndex !== null && items[openIndex] && (
+      {enableDetail && openIndex !== null && items[openIndex] && (
         <Detail
           uid={uid}
           item={items[openIndex]}

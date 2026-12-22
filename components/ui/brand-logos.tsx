@@ -3,15 +3,30 @@ import { cn } from "@/lib/utils";
 
 export function BrandLogo({
   brandId,
+  brandName,
+  logoUrl,
   className,
 }: {
   brandId: string;
+  brandName?: string;
+  logoUrl?: string;
   className?: string;
 }) {
   const baseClass = cn(
     "h-8 w-auto select-none transition-all duration-300",
     className,
   );
+
+  if (logoUrl) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={logoUrl}
+        alt={brandName ?? brandId}
+        className={cn("h-8 w-auto max-w-[160px] object-contain select-none", className)}
+      />
+    );
+  }
 
   switch (brandId) {
     case "orange":
@@ -258,7 +273,18 @@ export function BrandLogo({
         </svg>
       );
 
-    default:
-      return null;
+    default: {
+      const display = (brandName || brandId).toUpperCase();
+      return (
+        <span
+          className={cn(
+            "inline-flex items-center font-sans text-lg font-extrabold tracking-[0.14em] text-foreground select-none sm:text-xl",
+            className,
+          )}
+        >
+          {display}
+        </span>
+      );
+    }
   }
 }

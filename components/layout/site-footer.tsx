@@ -1,8 +1,20 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
-import { LIGHTING_CATEGORIES, SHOWROOM_INFO } from "@/data/lighting";
+import {
+  LIGHTING_CATEGORIES,
+  SHOWROOM_INFO,
+  type LightingCategory,
+  type ShowroomInfo,
+} from "@/data/lighting";
 
-export function SiteFooter() {
+export function SiteFooter({
+  categories = LIGHTING_CATEGORIES,
+  showroom = SHOWROOM_INFO,
+}: {
+  categories?: LightingCategory[];
+  showroom?: ShowroomInfo;
+}) {
   return (
     <footer className="border-t border-border/80 bg-secondary/55 text-foreground">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
@@ -14,16 +26,16 @@ export function SiteFooter() {
                 href="/"
                 className="font-serif text-3xl font-semibold tracking-tight text-foreground"
               >
-                Final Touch
+                {showroom.brandName}
               </Link>
               <p className="mt-1 text-xs font-medium text-primary">
-                {SHOWROOM_INFO.tagline}
+                {showroom.tagline}
               </p>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               Curating chandeliers, house LED systems, designer light shades,
               kitchen task luminaires, mirror vanity lights, and coastal-rated
-              garden lighting in {SHOWROOM_INFO.town}, {SHOWROOM_INFO.country}.
+              garden lighting in {showroom.town}, {showroom.country}.
             </p>
           </div>
 
@@ -74,7 +86,7 @@ export function SiteFooter() {
               Lighting Ranges
             </h3>
             <ul className="grid grid-cols-1 gap-2.5 text-sm">
-              {LIGHTING_CATEGORIES.map((category) => (
+              {categories.map((category) => (
                 <li key={category.slug}>
                   <Link
                     href={`/shop?category=${category.slug}`}
@@ -90,22 +102,22 @@ export function SiteFooter() {
           {/* Dharga Town Details */}
           <div className="space-y-3.5 lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Visit Dharga Town
+              Visit {showroom.town}
             </h3>
             <div className="space-y-3 text-sm text-muted-foreground">
               <div className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
                 <div>
                   <p className="font-medium text-foreground">
-                    {SHOWROOM_INFO.addressLine1}
+                    {showroom.addressLine1}
                   </p>
-                  <p className="text-xs">{SHOWROOM_INFO.addressLine2}</p>
+                  <p className="text-xs">{showroom.addressLine2}</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 size-4 shrink-0 text-primary" />
                 <div className="space-y-0.5 text-xs">
-                  {SHOWROOM_INFO.hours.map((slot) => (
+                  {showroom.hours.map((slot) => (
                     <p key={slot.days}>
                       <span className="text-foreground">{slot.days}:</span>{" "}
                       {slot.time}
@@ -116,10 +128,10 @@ export function SiteFooter() {
               <div className="flex items-center gap-2.5">
                 <Phone className="size-4 shrink-0 text-primary" />
                 <a
-                  href={`tel:+${SHOWROOM_INFO.whatsappNumber}`}
+                  href={`tel:+${showroom.whatsappNumber}`}
                   className="font-mono text-xs text-foreground hover:text-primary"
                 >
-                  {SHOWROOM_INFO.phoneDisplay}
+                  {showroom.phoneDisplay}
                 </a>
               </div>
               <Link
@@ -134,9 +146,25 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
-          <p>
-            © 2026 Final Touch Lighting · Dharga Town, Sri Lanka.
-          </p>
+          <p>© 2026 Final Touch Lighting · Dharga Town, Sri Lanka.</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <span>Designed and developed by</span>
+            <a
+              href="https://www.evliqlabs.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="EvliqLabs"
+              className="inline-flex items-center rounded-sm outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Image
+                src="/images/evliqlabs-logo.png"
+                alt="EvliqLabs"
+                width={1850}
+                height={405}
+                className="h-[18px] w-auto sm:h-5"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

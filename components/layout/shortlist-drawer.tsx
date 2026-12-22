@@ -13,10 +13,14 @@ import {
   X,
 } from "lucide-react";
 import { useShortlist } from "@/components/shortlist-provider";
-import { formatLkr, SHOWROOM_INFO } from "@/data/lighting";
+import { formatLkr, SHOWROOM_INFO, type ShowroomInfo } from "@/data/lighting";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
-export function ShortlistDrawer() {
+export function ShortlistDrawer({
+  showroom = SHOWROOM_INFO,
+}: {
+  showroom?: ShowroomInfo;
+}) {
   const {
     items,
     isOpen,
@@ -48,14 +52,14 @@ export function ShortlistDrawer() {
     .join("\n");
 
   const whatsappText = encodeURIComponent(
-    `Hello Final Touch (Dharga Town),\nI would like availability and a showroom quote for the following lighting fixtures:\n\n${scheduleSummary}\n\nEstimated Total: ${formatLkr(totalEstimateLkr)}`,
+    `Hello ${showroom.brandName} (${showroom.town}),\nI would like availability and a showroom quote for the following lighting fixtures:\n\n${scheduleSummary}\n\nEstimated Total: ${formatLkr(totalEstimateLkr)}`,
   );
 
   const handleCopy = async () => {
     if (!items.length) return;
     try {
       await navigator.clipboard.writeText(
-        `Final Touch — Lighting Quote List\n${scheduleSummary}\n\nEstimated Total: ${formatLkr(totalEstimateLkr)}`,
+        `${showroom.brandName} — Lighting Quote List\n${scheduleSummary}\n\nEstimated Total: ${formatLkr(totalEstimateLkr)}`,
       );
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -131,6 +135,10 @@ export function ShortlistDrawer() {
                       src={product.image}
                       alt={product.name}
                       fill
+                      unoptimized={
+                        product.image.startsWith("data:") ||
+                        product.image.startsWith("/uploads/")
+                      }
                       sizes="72px"
                       className={product.isCutout ? "object-contain p-1.5" : "object-cover"}
                     />
@@ -216,7 +224,7 @@ export function ShortlistDrawer() {
                 )}
               </button>
               <a
-                href={`https://wa.me/${SHOWROOM_INFO.whatsappNumber}?text=${whatsappText}`}
+                href={`https://wa.me/${showroom.whatsappNumber}?text=${whatsappText}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#188C43] px-3 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#147638]"
