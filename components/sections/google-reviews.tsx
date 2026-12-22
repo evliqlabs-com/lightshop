@@ -134,7 +134,7 @@ export function GoogleReviews({
               <GoogleGMark />
               <span>Google Reviews · Dharga Town</span>
             </p>
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
               Trusted by homeowners &amp; builders across Sri Lanka.
             </h2>
             {data.rating !== null && data.userRatingCount !== null && (
@@ -209,7 +209,7 @@ export function GoogleReviews({
                   </div>
 
                   {review.text ? (
-                    <p className="font-serif text-[15px] font-medium leading-snug text-foreground sm:text-xl lg:text-2xl">
+                    <p className="font-heading text-sm font-semibold leading-snug text-foreground sm:text-lg lg:text-xl">
                       &ldquo;{review.text}&rdquo;
                     </p>
                   ) : (

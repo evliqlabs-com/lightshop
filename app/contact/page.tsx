@@ -30,7 +30,7 @@ export default async function ContactPage() {
         <p className="text-sm font-medium text-primary">
           {showroom.town}, {showroom.country}
         </p>
-        <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+        <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
           Visit or message our showroom.
         </h1>
         <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -47,7 +47,7 @@ export default async function ContactPage() {
           <div className="space-y-5 rounded-2xl border border-border bg-card p-6 sm:p-8">
             <div>
               <p className="text-xs font-medium text-primary">Showroom</p>
-              <h2 className="mt-0.5 font-serif text-2xl font-semibold text-foreground">
+              <h2 className="mt-0.5 font-heading text-xl font-semibold text-foreground sm:text-2xl">
                 {showroom.brandName} Lighting
               </h2>
             </div>
@@ -123,7 +123,7 @@ export default async function ContactPage() {
 
           {/* Delivery Radius */}
           <div className="space-y-3 rounded-2xl border border-border bg-card p-6">
-            <h3 className="font-serif text-xl font-semibold text-foreground">
+            <h3 className="font-heading text-lg font-semibold text-foreground sm:text-xl">
               Delivery &amp; Service Areas
             </h3>
             <p className="text-xs leading-relaxed text-muted-foreground">

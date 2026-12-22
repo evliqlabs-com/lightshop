@@ -27,7 +27,7 @@ export function SiteHeader() {
           href="/"
           className="group inline-flex items-baseline gap-2.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span className="font-serif text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-[26px]">
+          <span className="font-heading text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-[22px]">
             Final Touch
           </span>
         </Link>

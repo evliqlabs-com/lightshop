@@ -67,7 +67,7 @@ export default async function AboutPage() {
               {store.showroom.country}
             </p>
 
-            <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl">
+            <h1 className="font-heading text-3xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl">
               Lighting is the final touch that turns a house into home.
             </h1>
 
@@ -127,7 +127,7 @@ export default async function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mb-10 max-w-2xl space-y-1.5">
           <p className="text-sm font-medium text-primary">How We Light Homes</p>
-          <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
             Three balanced layers across every space.
           </h2>
         </div>
@@ -139,7 +139,7 @@ export default async function AboutPage() {
               className="rounded-2xl border border-border bg-card p-6"
             >
               <p className="text-xs font-medium text-primary">{layer.title}</p>
-              <h3 className="mt-1 font-serif text-2xl font-semibold text-foreground">
+              <h3 className="mt-1 font-heading text-lg font-semibold text-foreground sm:text-xl">
                 {layer.subtitle}
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
@@ -158,7 +158,7 @@ export default async function AboutPage() {
               <p className="text-sm font-medium text-primary">
                 Manufacturing Partners
               </p>
-              <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 Brands we supply &amp; warrant.
               </h2>
             </div>
@@ -205,7 +205,7 @@ export default async function AboutPage() {
           <p className="text-sm font-medium text-primary">
             Visit {store.showroom.town}
           </p>
-          <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
             From ceiling wiring to final switch-on.
           </h2>
         </div>
@@ -219,7 +219,7 @@ export default async function AboutPage() {
               <span className="font-mono text-xs text-primary">
                 0{idx + 1}
               </span>
-              <h3 className="mt-2 font-serif text-2xl font-semibold text-foreground">
+              <h3 className="mt-2 font-heading text-lg font-semibold text-foreground sm:text-xl">
                 {item.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

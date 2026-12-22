@@ -24,7 +24,7 @@ export function SiteFooter({
             <div>
               <Link
                 href="/"
-                className="font-serif text-3xl font-semibold tracking-tight text-foreground"
+                className="font-heading text-2xl font-bold tracking-tight text-foreground"
               >
                 {showroom.brandName}
               </Link>

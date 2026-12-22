@@ -20,7 +20,7 @@ export function ShowroomCta({
             <p className="text-sm font-medium text-primary">
               {showroom.brandName} · {showroom.town}, {showroom.country}
             </p>
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[42px]">
+            <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[40px]">
               Bring your house plan. Leave with every room lit right.
             </h2>
             <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">

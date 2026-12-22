@@ -47,7 +47,7 @@ export function AdminLogin({
           <div className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-secondary text-primary">
             <Lock className="size-4" />
           </div>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground">
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground">
             Final Touch Admin
           </h1>
           <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">

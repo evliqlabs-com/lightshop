@@ -5,6 +5,7 @@ import {
   getDemoPasscodeHint,
   getSessionCookieOptions,
   isAdminAuthenticated,
+  isSecureRequest,
   verifyPasscode,
 } from "@/lib/admin-auth";
 
@@ -36,13 +37,15 @@ export async function POST(request: Request) {
   }
 
   const token = createSessionToken();
+  const secure = isSecureRequest(request);
   const res = NextResponse.json({ authenticated: true });
-  res.cookies.set(ADMIN_COOKIE_NAME, token, getSessionCookieOptions());
+  res.cookies.set(ADMIN_COOKIE_NAME, token, getSessionCookieOptions(secure));
   return res;
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  const secure = isSecureRequest(request);
   const res = NextResponse.json({ authenticated: false });
-  res.cookies.set(ADMIN_COOKIE_NAME, "", getSessionCookieOptions(0));
+  res.cookies.set(ADMIN_COOKIE_NAME, "", getSessionCookieOptions(secure, 0));
   return res;
 }

@@ -129,7 +129,7 @@ export function KelvinStudio() {
             <p className="text-sm font-medium text-primary">
               Colour Temperature Preview
             </p>
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
               Test warmth before you wire your home.
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground">

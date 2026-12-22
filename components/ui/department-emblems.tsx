@@ -38,9 +38,9 @@ function createDepartmentEmblem(
         y="58"
         textAnchor="middle"
         fill="currentColor"
-        fontFamily="var(--font-cormorant), Georgia, serif"
+        fontFamily="var(--font-heading)"
         fontWeight="600"
-        fontSize="16"
+        fontSize="14.5"
         className="text-foreground"
       >
         {label}
@@ -50,7 +50,7 @@ function createDepartmentEmblem(
         y="74"
         textAnchor="middle"
         fill="currentColor"
-        fontFamily="var(--font-jakarta), system-ui, sans-serif"
+        fontFamily="var(--font-sans)"
         fontWeight="500"
         fontSize="9.5"
         className="text-muted-foreground"

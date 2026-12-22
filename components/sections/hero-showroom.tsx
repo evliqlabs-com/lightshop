@@ -33,7 +33,7 @@ export function HeroShowroom({
           className="bg-transparent [&_[data-stage]]:mt-0"
           showcaseSlot={
             <header className="mx-auto flex max-w-4xl flex-col items-center">
-              <h1 className="bg-gradient-to-b from-[#FFFDF8] via-[#F6DDB0] to-[#C88E4B] bg-clip-text font-serif text-5xl font-semibold tracking-tight text-transparent drop-shadow-[0_4px_28px_rgba(242,180,99,0.25)] sm:text-6xl lg:text-[74px] lg:leading-[1.02]">
+              <h1 className="bg-gradient-to-b from-[#FFFDF8] via-[#F6DDB0] to-[#C88E4B] bg-clip-text font-heading text-4xl font-bold tracking-tight text-transparent drop-shadow-[0_4px_28px_rgba(242,180,99,0.25)] sm:text-6xl lg:text-[66px] lg:leading-[1.04]">
                 {brandName}
               </h1>
               <div className="mt-2 flex items-center gap-2.5 sm:gap-3.5">

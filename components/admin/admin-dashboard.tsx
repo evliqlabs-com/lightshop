@@ -257,7 +257,7 @@ export function AdminDashboard({
       <header className="mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-xs lg:flex-row lg:items-center">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-serif text-3xl font-semibold tracking-tight text-foreground">
+            <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Final Touch · Store Manager
             </h1>
             <span
@@ -490,7 +490,7 @@ export function AdminDashboard({
                       <p className="text-[11px] font-medium text-primary">
                         {product.brand} · {catName}
                       </p>
-                      <h3 className="line-clamp-2 font-serif text-lg font-semibold leading-snug text-foreground">
+                      <h3 className="line-clamp-2 font-sans text-sm font-semibold leading-snug text-foreground">
                         {product.name}
                       </h3>
                       <p className="mt-0.5 font-mono text-xs font-semibold text-foreground">
@@ -642,7 +642,7 @@ export function AdminDashboard({
                     <p className="text-[11px] font-medium text-primary">
                       {cat.featuredRoom}
                     </p>
-                    <h3 className="font-serif text-xl font-semibold text-foreground">
+                    <h3 className="font-heading text-base font-semibold text-foreground sm:text-lg">
                       {cat.name}
                     </h3>
                     <p className="font-mono text-[11px] text-muted-foreground">
@@ -753,7 +753,7 @@ export function AdminDashboard({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-serif text-xl font-semibold text-foreground">
+                    <h3 className="font-heading text-base font-semibold text-foreground sm:text-lg">
                       {brand.name}
                     </h3>
                     <span className="font-mono text-[10px] uppercase text-muted-foreground">
@@ -846,7 +846,7 @@ export function AdminDashboard({
                     />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="line-clamp-2 font-serif text-lg font-semibold leading-snug text-foreground">
+                    <h3 className="line-clamp-2 font-sans text-sm font-semibold leading-snug text-foreground">
                       {lamp.name}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
@@ -968,7 +968,7 @@ export function AdminDashboard({
                       {rev.relativeTime}
                     </span>
                   </div>
-                  <p className="font-serif text-xl font-medium text-foreground">
+                  <p className="font-heading text-base font-semibold text-foreground sm:text-lg">
                     {rev.text ? `"${rev.text}"` : "(Rating only)"}
                   </p>
                   <p className="text-xs font-semibold text-foreground">
@@ -2009,7 +2009,7 @@ function EditorModal({
       />
       <div className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl">
         <div className="mb-5 flex items-center justify-between gap-4 border-b border-border pb-3">
-          <h2 className="font-serif text-2xl font-semibold text-foreground">
+          <h2 className="font-heading text-xl font-semibold text-foreground">
             {title}
           </h2>
           <button

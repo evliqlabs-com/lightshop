@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import {
-  Cormorant_Garamond,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
+  IBM_Plex_Mono,
+  Manrope,
+  Syne,
 } from "next/font/google";
 import "./globals.css";
 import { ShortlistProvider } from "@/components/shortlist-provider";
@@ -12,23 +12,20 @@ import { ShortlistDrawer } from "@/components/layout/shortlist-drawer";
 import { FloatingContactDock } from "@/components/layout/floating-contact-dock";
 import { getSiteStore } from "@/lib/site-store";
 
-const cormorant = Cormorant_Garamond({
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-syne",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  variable: "--font-manrope",
 });
 
-const jetbrains = JetBrains_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-mono",
 });
 
 export const metadata: Metadata = {
@@ -61,7 +58,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable} h-full overflow-x-clip`}
+      className={`${syne.variable} ${manrope.variable} ${plexMono.variable} h-full overflow-x-clip`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground antialiased">
         <ShortlistProvider>

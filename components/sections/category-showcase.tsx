@@ -16,7 +16,7 @@ export function CategoryShowcase({
           <p className="text-sm font-medium text-primary">
             Lighting Departments
           </p>
-          <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[42px]">
+          <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[40px]">
             Every layer of light, under one roof.
           </h2>
         </div>
@@ -29,7 +29,7 @@ export function CategoryShowcase({
       {/* Interactive Lighting Department Card (LogoCarousel) */}
       <div className="mb-6 grid items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-xs sm:mb-8 sm:gap-6 sm:p-7 lg:grid-cols-12">
         <div className="min-w-0 space-y-2 lg:col-span-5">
-          <h3 className="font-serif text-xl font-semibold tracking-tight text-foreground sm:text-[26px]">
+          <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             Six dedicated departments in our showroom
           </h3>
           <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">

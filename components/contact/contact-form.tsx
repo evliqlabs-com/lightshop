@@ -62,7 +62,7 @@ export function ContactForm({
         </div>
         <div className="space-y-2">
           <p className="text-xs font-medium text-primary">Inquiry Prepared</p>
-          <h3 className="font-serif text-3xl font-semibold text-foreground">
+          <h3 className="font-heading text-2xl font-semibold text-foreground">
             Thank you, {name || "valued guest"}.
           </h3>
           <p className="text-sm leading-relaxed text-muted-foreground">
@@ -117,7 +117,7 @@ export function ContactForm({
         <p className="text-xs font-medium text-primary">
           Consultation &amp; Quote Request
         </p>
-        <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground">
+        <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
           Tell us about your space.
         </h2>
         <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
@@ -239,7 +239,7 @@ export function ContactForm({
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us about your rooms—for example: double-height living chandelier, 18 warm LED downlights, kitchen island bar, and 6 garden pathway bollards."
+          placeholder="Tell us about your rooms."
           className="w-full rounded-xl border border-input bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary"
         />
       </div>

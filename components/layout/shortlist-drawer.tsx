@@ -86,7 +86,7 @@ export function ShortlistDrawer({
             <p className="text-xs font-medium text-primary">
               Final Touch · Dharga Town
             </p>
-            <h2 className="font-serif text-2xl font-semibold tracking-tight">
+            <h2 className="font-heading text-xl font-semibold tracking-tight">
               Showroom Quote List ({totalCount})
             </h2>
           </div>

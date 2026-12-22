@@ -164,7 +164,7 @@ export function ShopCatalog({
             <p className="text-xs font-medium text-primary">
               {activeCategoryMeta.featuredRoom}
             </p>
-            <h2 className="font-serif text-2xl font-semibold tracking-tight text-foreground">
+            <h2 className="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
               {activeCategoryMeta.name}
             </h2>
             <p className="max-w-2xl text-sm text-muted-foreground">
@@ -243,7 +243,7 @@ export function ShopCatalog({
       {/* Results Grid */}
       {filteredProducts.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-card/50 px-6 py-16 text-center">
-          <p className="font-serif text-2xl font-medium text-foreground">
+          <p className="font-heading text-xl font-semibold text-foreground">
             No matching luminaires found
           </p>
           <p className="max-w-md text-sm text-muted-foreground">

@@ -84,7 +84,7 @@ export function ProductCard({ product, onInspect }: ProductCardProps) {
             </span>
           </div>
 
-          <h3 className="line-clamp-2 font-serif text-sm font-semibold leading-snug tracking-tight text-foreground sm:text-xl">
+          <h3 className="line-clamp-2 font-sans text-sm font-semibold leading-snug tracking-tight text-foreground sm:text-base">
             <button
               type="button"
               onClick={() => onInspect(product)}

@@ -80,7 +80,7 @@ export function NotchedShowcaseCard({
       {/* Card Body below image */}
       <div className="flex flex-1 flex-col justify-between gap-2.5 px-1 pt-3 pb-1 sm:gap-3.5 sm:px-2 sm:pt-4 sm:pb-2">
         <div className="space-y-1 sm:space-y-1.5">
-          <h3 className="font-serif text-base font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl">
+          <h3 className="font-heading text-base font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-xl">
             {title}
           </h3>
           <p className="line-clamp-2 text-[11px] leading-relaxed text-muted-foreground sm:line-clamp-3 sm:text-sm">

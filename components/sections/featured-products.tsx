@@ -16,11 +16,8 @@ export function FeaturedProducts({
     null,
   );
 
-  const featured = React.useMemo(() => {
-    const marked = products.filter((item) => item.featured);
-    if (marked.length > 0) return marked.slice(0, 6);
-    return products.slice(0, 6);
-  }, [products]);
+  const marked = products.filter((item) => item.featured);
+  const featured = marked.length > 0 ? marked.slice(0, 6) : products.slice(0, 6);
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
@@ -29,7 +26,7 @@ export function FeaturedProducts({
           <p className="text-sm font-medium text-primary">
             Showroom Highlights
           </p>
-          <h2 className="font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="font-heading text-2xl font-semibold tracking-tight text-foreground sm:text-4xl">
             Signature fixtures stocked in Dharga Town.
           </h2>
         </div>

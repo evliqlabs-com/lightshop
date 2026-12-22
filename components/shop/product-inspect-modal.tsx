@@ -115,7 +115,7 @@ function InspectDialogContent({
             </p>
 
             <div>
-              <h3 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+              <h3 className="font-heading text-xl font-semibold tracking-tight sm:text-2xl">
                 {product.name}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
