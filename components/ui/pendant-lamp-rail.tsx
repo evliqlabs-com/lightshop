@@ -52,7 +52,7 @@ const MAX_H = 200;
 const MIN_WIDE_H = 112;
 const CAROUSEL_H = 224;
 const FIT = 1.1;
-const SPREAD = 1.42;
+const SPREAD = 1.55;
 const SHADE = 0.88;
 const CORD = 0.7;
 /* Fallback cord thickness (fraction of the 2:3 frame width) when no photo is available. */
@@ -621,7 +621,7 @@ export function PendantLampRail({
     slots.current[next]?.focus({ preventScroll: true });
   };
 
-  const trackLeft = geo.carousel ? -4 : geo.inset;
+  const trackLeft = -4;
   const carouselIndex = size.carousel ? front : null;
   const adapterW = Math.round(clamp(geo.w * 0.2, 12, 28));
 
@@ -697,14 +697,9 @@ export function PendantLampRail({
 
         <div aria-hidden="true" data-track className="pointer-events-none absolute z-[1]" style={{ left: trackLeft, right: trackLeft, top: geo.trackTop, height: geo.track, visibility: size.width ? undefined : "hidden" }}>
           <div className="absolute inset-x-0 h-3 rounded-full bg-foreground/10 blur-[5px] dark:bg-black/60" style={{ top: geo.track + 1 }} />
-          <div className="absolute inset-0 rounded-[3px]" style={{ background: TRACK_BG, boxShadow: "0 1px 0 color-mix(in oklab, var(--color-foreground) 18%, transparent)" }} />
-          <div className="absolute inset-0 rounded-[3px] opacity-40 mix-blend-overlay" style={{ background: BRUSHED }} />
-          <div className="absolute inset-x-1 bottom-[18%] h-px bg-black/40" />
-          {!geo.carousel && [0, 1].map((side) => (
-            <div key={side} className="absolute top-1/2 -translate-y-1/2 rounded-[3px]" style={{ [side ? "right" : "left"]: -2, width: Math.max(10, geo.track * 1.3), height: geo.track * 1.9, background: METAL_X, boxShadow: "0 3px 6px color-mix(in oklab, var(--color-foreground) 18%, transparent)" }}>
-              <span className="absolute left-1/2 top-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground/35" />
-            </div>
-          ))}
+          <div className="absolute inset-0" style={{ background: TRACK_BG, boxShadow: "0 1px 0 color-mix(in oklab, var(--color-foreground) 18%, transparent)" }} />
+          <div className="absolute inset-0 opacity-40 mix-blend-overlay" style={{ background: BRUSHED }} />
+          <div className="absolute inset-x-0 bottom-[18%] h-px bg-black/40" />
         </div>
 
         {items.map((item, i) => {

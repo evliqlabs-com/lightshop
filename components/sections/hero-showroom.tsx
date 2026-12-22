@@ -7,13 +7,10 @@ import { HERO_PENDANT_LAMPS } from "@/data/lighting";
 
 export function HeroShowroom() {
   return (
-    <section className="dark relative overflow-hidden bg-[#0b0a09] pt-5 text-foreground sm:pt-8">
+    <section className="dark relative w-full overflow-hidden bg-[#0b0a09] pt-5 text-foreground sm:pt-8">
       {/* Bold Hero Brand Title above the Pendant Rail */}
       <header className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center">
-        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-primary">
-          Dharga Town, Sri Lanka
-        </p>
-        <h1 className="mt-1.5 font-serif text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-[68px] lg:leading-[1.02]">
+        <h1 className="font-serif text-5xl font-semibold tracking-tight text-foreground sm:text-6xl lg:text-[68px] lg:leading-[1.02]">
           Final Touch
         </h1>
         <p className="mt-1.5 text-sm font-medium text-muted-foreground sm:text-base">
@@ -21,8 +18,8 @@ export function HeroShowroom() {
         </p>
       </header>
 
-      {/* Interactive 21st.dev PendantLampRail Hero inside dark showroom stage */}
-      <div className="relative z-10 mx-auto max-w-7xl">
+      {/* Full-bleed 100% width PendantLampRail Hero */}
+      <div className="relative z-10 w-full">
         <PendantLampRail
           items={HERO_PENDANT_LAMPS}
           caption="Brush along the track to light a pendant, slide it along, or lift to dim."
