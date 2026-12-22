@@ -20,7 +20,7 @@ function InspectDialogContent({
   onClose: () => void;
 }) {
   const { addItem, hasItem, openDrawer } = useShortlist();
-  const [dim, setDim] = React.useState(90);
+  const [dim, setDim] = React.useState(100);
 
   React.useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -42,57 +42,64 @@ function InspectDialogContent({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/65 backdrop-blur-sm"
       />
-      <div className="relative z-10 grid max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-border bg-card text-card-foreground shadow-2xl md:grid-cols-12">
+      <div className="relative z-10 flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-y-auto rounded-2xl border border-border bg-card text-card-foreground shadow-2xl md:grid md:max-h-[88dvh] md:grid-cols-12 md:overflow-hidden">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close fixture inspection"
-          className="absolute right-4 top-4 z-20 inline-flex size-9 items-center justify-center rounded-full border border-border bg-background/90 text-foreground transition-colors hover:border-primary/50"
+          className="absolute right-3 top-3 z-20 inline-flex size-9 items-center justify-center rounded-full border border-white/25 bg-black/70 text-white backdrop-blur-md transition-colors hover:bg-black/90 md:border-border md:bg-background/95 md:text-foreground md:hover:border-primary/50"
         >
           <X className="size-4" />
         </button>
 
-        {/* Left Lit Stage */}
-        <div
-          className={cn(
-            "relative flex min-h-[230px] items-center justify-center overflow-hidden sm:min-h-[280px] md:col-span-6 md:min-h-[440px]",
-            product.isCutout
-              ? "bg-gradient-to-b from-zinc-900 via-zinc-950 to-black"
-              : "bg-black",
-          )}
-        >
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            unoptimized={
-              product.image.startsWith("data:") ||
-              product.image.startsWith("/uploads/")
-            }
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className={cn(
-              "transition-all duration-300",
-              product.isCutout ? "object-contain p-8" : "object-cover",
-            )}
-            style={{
-              filter: `brightness(${(0.35 + (dim / 100) * 0.72).toFixed(2)})`,
-            }}
-          />
+        {/* Left Lit Stage + Separate Brightness Bar Below Photo */}
+        <div className="flex shrink-0 flex-col bg-[#0d0c0b] md:col-span-6 md:min-h-0">
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(circle at 50% 45%, rgba(242,180,99,0.28), transparent 70%)",
-              opacity: dim / 100,
-            }}
-          />
-          <div className="absolute inset-x-4 bottom-4 rounded-xl border border-white/15 bg-black/75 px-4 py-3 text-white backdrop-blur-md">
+            className={cn(
+              "relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:min-h-[380px] md:flex-1",
+              product.isCutout
+                ? "bg-gradient-to-b from-zinc-900 via-zinc-950 to-black"
+                : "bg-[#0d0c0b]",
+            )}
+          >
+            <Image
+              src={product.image}
+              alt={product.name}
+              fill
+              unoptimized={
+                product.image.startsWith("data:") ||
+                product.image.startsWith("/uploads/")
+              }
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className={cn(
+                "object-contain transition-all duration-300",
+                product.isCutout ? "p-6 sm:p-8" : "p-2 sm:p-3",
+              )}
+              style={{
+                filter: `brightness(${(0.35 + (dim / 100) * 0.65).toFixed(2)})`,
+              }}
+            />
+            {product.isCutout && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 45%, rgba(242,180,99,0.26), transparent 68%)",
+                  opacity: dim / 100,
+                }}
+              />
+            )}
+          </div>
+
+          <div className="border-t border-white/10 bg-[#141210] px-4 py-3 text-white sm:px-5">
             <div className="mb-1.5 flex items-center justify-between text-xs">
-              <span className="font-medium">Brightness Preview</span>
-              <span className="font-mono tabular-nums">{dim}%</span>
+              <span className="font-medium text-white/90">Brightness Preview</span>
+              <span className="font-mono tabular-nums text-amber-300">
+                {dim}%
+              </span>
             </div>
             <input
               type="range"
@@ -107,9 +114,9 @@ function InspectDialogContent({
         </div>
 
         {/* Right Architectural Spec Sheet */}
-        <div className="flex flex-col justify-between gap-6 p-6 md:col-span-6 md:p-8">
+        <div className="flex flex-col justify-between gap-5 p-5 sm:p-6 md:col-span-6 md:min-h-0 md:overflow-y-auto md:p-8">
           <div className="space-y-4">
-            <p className="text-xs font-medium text-primary">
+            <p className="pr-10 text-xs font-medium text-primary">
               {product.brand}
               {product.inShowroom ? " · Available in Dharga Town" : ""}
             </p>
@@ -162,7 +169,7 @@ function InspectDialogContent({
             </p>
           </div>
 
-          <div className="flex flex-col items-stretch justify-between gap-4 border-t border-border pt-5 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-stretch justify-between gap-4 border-t border-border pt-4 sm:flex-row sm:items-center">
             <div>
               <p className="text-xs text-muted-foreground">Showroom Price</p>
               <p className="font-mono text-xl font-semibold tabular-nums text-foreground">
@@ -177,7 +184,7 @@ function InspectDialogContent({
                   onClose();
                   openDrawer();
                 }}
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 text-sm font-medium text-primary transition-colors hover:bg-primary/15"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 text-sm font-medium text-primary transition-colors hover:bg-primary/15"
               >
                 <Check className="size-4" />
                 View in Quote List
@@ -186,7 +193,7 @@ function InspectDialogContent({
               <button
                 type="button"
                 onClick={() => addItem(product)}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
               >
                 <Bookmark className="size-4" />
                 Add to Quote List

@@ -36,19 +36,9 @@ export function HeroShowroom({
               <h1 className="bg-gradient-to-b from-[#FFFDF8] via-[#F6DDB0] to-[#C88E4B] bg-clip-text font-heading text-4xl font-bold tracking-tight text-transparent drop-shadow-[0_4px_28px_rgba(242,180,99,0.25)] sm:text-6xl lg:text-[66px] lg:leading-[1.04]">
                 {brandName}
               </h1>
-              <div className="mt-2 flex items-center gap-2.5 sm:gap-3.5">
-                <span
-                  aria-hidden="true"
-                  className="h-px w-7 bg-gradient-to-r from-transparent to-primary/75 sm:w-12"
-                />
-                <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-amber-100/75 sm:text-xs">
-                  Architectural &amp; Home Lighting
-                </p>
-                <span
-                  aria-hidden="true"
-                  className="h-px w-7 bg-gradient-to-l from-transparent to-primary/75 sm:w-12"
-                />
-              </div>
+              <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.24em] text-amber-100/75 sm:text-xs">
+                Architectural &amp; Home Lighting
+              </p>
             </header>
           }
           action={

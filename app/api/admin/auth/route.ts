@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import {
   ADMIN_COOKIE_NAME,
   createSessionToken,
-  getDemoPasscodeHint,
   getSessionCookieOptions,
   isAdminAuthenticated,
   isSecureRequest,
@@ -11,10 +10,7 @@ import {
 
 export async function GET() {
   const authenticated = await isAdminAuthenticated();
-  return NextResponse.json({
-    authenticated,
-    demoHint: authenticated ? null : getDemoPasscodeHint(),
-  });
+  return NextResponse.json({ authenticated });
 }
 
 export async function POST(request: Request) {

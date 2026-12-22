@@ -147,21 +147,21 @@ export function SiteFooter({
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <p>© 2026 Final Touch Lighting · Dharga Town, Sri Lanka.</p>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span>Designed and developed by</span>
             <a
               href="https://www.evliqlabs.com"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="EvliqLabs"
-              className="inline-flex items-center rounded-sm outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring"
+              aria-label="EvliqLabs (www.evliqlabs.com)"
+              className="inline-flex cursor-pointer items-center rounded-sm outline-none transition-opacity hover:opacity-75 focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Image
                 src="/images/evliqlabs-logo.png"
                 alt="EvliqLabs"
                 width={1850}
                 height={405}
-                className="h-[18px] w-auto sm:h-5"
+                className="h-3.5 w-auto translate-y-[0.5px]"
               />
             </a>
           </div>

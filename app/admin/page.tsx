@@ -1,13 +1,7 @@
 import * as React from "react";
 import type { Metadata } from "next";
-import {
-  getDemoPasscodeHint,
-  isAdminAuthenticated,
-} from "@/lib/admin-auth";
-import {
-  getStorageBackendStatus,
-  readUncachedSiteStore,
-} from "@/lib/site-store";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { readUncachedSiteStore } from "@/lib/site-store";
 import { AdminLogin } from "@/components/admin/admin-login";
 import { AdminDashboard } from "@/components/admin/admin-dashboard";
 
@@ -22,20 +16,11 @@ export const metadata: Metadata = {
 async function AdminGate() {
   const authenticated = await isAdminAuthenticated();
   if (!authenticated) {
-    return <AdminLogin demoHint={getDemoPasscodeHint()} />;
+    return <AdminLogin />;
   }
 
-  const [initialData, initialStorage] = await Promise.all([
-    readUncachedSiteStore(),
-    getStorageBackendStatus(),
-  ]);
-
-  return (
-    <AdminDashboard
-      initialData={initialData}
-      initialStorage={initialStorage}
-    />
-  );
+  const initialData = await readUncachedSiteStore();
+  return <AdminDashboard initialData={initialData} />;
 }
 
 export default function AdminPage() {

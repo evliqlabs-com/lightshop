@@ -27,7 +27,7 @@ import {
 } from "@/data/lighting";
 import type { GoogleReviewItem } from "@/data/reviews";
 import type { PendantLamp } from "@/components/ui/pendant-lamp-rail";
-import type { SiteCatalogData, StorageBackend } from "@/lib/site-store";
+import type { SiteCatalogData } from "@/lib/site-store";
 import { ImageField } from "@/components/admin/image-field";
 import { cn } from "@/lib/utils";
 
@@ -72,10 +72,8 @@ function moveItem<T>(list: T[], index: number, delta: -1 | 1): T[] {
 
 export function AdminDashboard({
   initialData,
-  initialStorage,
 }: {
   initialData: SiteCatalogData;
-  initialStorage: { backend: StorageBackend; canWrite: boolean };
 }) {
   const router = useRouter();
   const importRef = React.useRef<HTMLInputElement | null>(null);
@@ -244,33 +242,14 @@ export function AdminDashboard({
     });
   }, [data.products, productQuery, productCatFilter]);
 
-  const storageLabel =
-    initialStorage.backend === "kv"
-      ? "Cloud KV Connected"
-      : initialStorage.backend === "file"
-        ? "Local JSON Store"
-        : "Read-Only Preview";
-
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
       {/* Admin Header Bar */}
       <header className="mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-xs lg:flex-row lg:items-center">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Final Touch · Store Manager
-            </h1>
-            <span
-              className={cn(
-                "rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider",
-                initialStorage.canWrite
-                  ? "border-emerald-600/30 bg-emerald-500/10 text-emerald-700"
-                  : "border-amber-600/30 bg-amber-500/10 text-amber-800",
-              )}
-            >
-              {storageLabel}
-            </span>
-          </div>
+          <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            Final Touch · Store Manager
+          </h1>
           <p className="text-xs text-muted-foreground">
             Manage products, lighting departments, brand partners, hero
             pendants, reviews, and Dharga Town showroom details.
@@ -333,19 +312,6 @@ export function AdminDashboard({
           </button>
         </div>
       </header>
-
-      {/* Read-only serverless notice if deployed without KV */}
-      {!initialStorage.canWrite && (
-        <div className="mb-6 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs leading-relaxed text-foreground">
-          <strong>Serverless Preview Note:</strong> Your hosting filesystem is
-          read-only. To persist edits directly from <code className="font-mono">/admin</code>{" "}
-          on Vercel, add{" "}
-          <code className="font-mono">KV_REST_API_URL</code> and{" "}
-          <code className="font-mono">KV_REST_API_TOKEN</code> (Upstash Redis /
-          Vercel KV) in your Vercel Environment Variables. Locally, edits save
-          straight to <code className="font-mono">data/site-store.json</code>.
-        </div>
-      )}
 
       {/* Feedback Banner */}
       {statusMessage && (

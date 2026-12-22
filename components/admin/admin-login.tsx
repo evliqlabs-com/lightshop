@@ -4,11 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Lock, ArrowRight, Loader2 } from "lucide-react";
 
-export function AdminLogin({
-  demoHint,
-}: {
-  demoHint: string | null;
-}) {
+export function AdminLogin() {
   const router = useRouter();
   const [passcode, setPasscode] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
@@ -96,19 +92,6 @@ export function AdminLogin({
             )}
           </button>
         </form>
-
-        {demoHint && (
-          <div className="rounded-xl border border-border bg-secondary/55 p-3.5 text-xs text-muted-foreground">
-            <p className="font-medium text-foreground">
-              Demo Passcode: <code className="font-mono">{demoHint}</code>
-            </p>
-            <p className="mt-1">
-              For production security on Vercel, set{" "}
-              <code className="font-mono text-foreground">ADMIN_PASSWORD</code>{" "}
-              in your environment variables.
-            </p>
-          </div>
-        )}
       </div>
     </section>
   );
