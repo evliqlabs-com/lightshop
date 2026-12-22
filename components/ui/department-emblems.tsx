@@ -97,5 +97,11 @@ export const DEPARTMENT_CAROUSEL_LOGOS: Logo[] = [
 ];
 
 export function DepartmentLogoCarousel() {
-  return <LogoCarousel columnCount={3} logos={DEPARTMENT_CAROUSEL_LOGOS} />;
+  return (
+    <LogoCarousel
+      columnCount={3}
+      mobileColumnCount={2}
+      logos={DEPARTMENT_CAROUSEL_LOGOS}
+    />
+  );
 }

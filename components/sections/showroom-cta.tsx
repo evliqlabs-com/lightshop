@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SHOWROOM_INFO } from "@/data/lighting";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 export function ShowroomCta() {
   const whatsappHref = `https://wa.me/${SHOWROOM_INFO.whatsappNumber}?text=${encodeURIComponent(
@@ -36,9 +37,9 @@ export function ShowroomCta() {
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/50"
+                className="inline-flex items-center gap-2 rounded-full bg-[#188C43] px-5 py-3 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#147638]"
               >
-                <MessageCircle className="size-4 text-primary" />
+                <WhatsAppIcon className="size-4 shrink-0" />
                 <span>WhatsApp Showroom</span>
               </a>
             </div>

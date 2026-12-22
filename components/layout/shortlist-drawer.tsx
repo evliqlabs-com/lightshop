@@ -7,7 +7,6 @@ import {
   Bookmark,
   Check,
   Copy,
-  MessageCircle,
   Minus,
   Plus,
   Trash2,
@@ -15,6 +14,7 @@ import {
 } from "lucide-react";
 import { useShortlist } from "@/components/shortlist-provider";
 import { formatLkr, SHOWROOM_INFO } from "@/data/lighting";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 export function ShortlistDrawer() {
   const {
@@ -219,9 +219,9 @@ export function ShortlistDrawer() {
                 href={`https://wa.me/${SHOWROOM_INFO.whatsappNumber}?text=${whatsappText}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-3 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-[#188C43] px-3 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#147638]"
               >
-                <MessageCircle className="size-3.5" />
+                <WhatsAppIcon className="size-3.5 shrink-0" />
                 WhatsApp Quote
               </a>
             </div>

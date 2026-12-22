@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +20,22 @@ interface LogoColumnProps {
   logos: Logo[];
   index: number;
   currentTime: number;
+}
+
+const MOBILE_QUERY = "(max-width: 639px)";
+
+function subscribeMobile(callback: () => void) {
+  const media = window.matchMedia(MOBILE_QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
+
+function getServerSnapshot() {
+  return false;
 }
 
 const distributeLogos = (allLogos: Logo[], columnCount: number): Logo[][] => {
@@ -50,7 +72,7 @@ const LogoColumn: React.FC<LogoColumnProps> = React.memo(
 
     return (
       <motion.div
-        className="relative h-20 w-24 overflow-hidden sm:h-24 sm:w-36 md:h-24 md:w-44"
+        className="relative h-20 w-full overflow-hidden sm:h-24"
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
@@ -86,7 +108,7 @@ const LogoColumn: React.FC<LogoColumnProps> = React.memo(
               },
             }}
           >
-            <CurrentLogo className="h-full w-full max-h-[90%] max-w-[95%] object-contain" />
+            <CurrentLogo className="h-full w-full max-h-[92%] max-w-[96%] object-contain" />
           </motion.div>
         </AnimatePresence>
       </motion.div>
@@ -98,20 +120,29 @@ LogoColumn.displayName = "LogoColumn";
 
 interface LogoCarouselProps {
   columnCount?: number;
+  mobileColumnCount?: number;
   logos: Logo[];
   className?: string;
 }
 
 export function LogoCarousel({
   columnCount = 3,
+  mobileColumnCount = 2,
   logos,
   className,
 }: LogoCarouselProps) {
   const [currentTime, setCurrentTime] = useState(0);
+  const isMobile = useSyncExternalStore(
+    subscribeMobile,
+    getMobileSnapshot,
+    getServerSnapshot,
+  );
+
+  const activeColumns = isMobile ? mobileColumnCount : columnCount;
 
   const logoSets = useMemo(
-    () => distributeLogos(logos, columnCount),
-    [logos, columnCount],
+    () => distributeLogos(logos, activeColumns),
+    [logos, activeColumns],
   );
 
   const updateTime = useCallback(() => {
@@ -126,13 +157,16 @@ export function LogoCarousel({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-center gap-2 sm:gap-4",
+        "grid w-full items-center gap-2 sm:gap-4",
+        activeColumns === 1 && "grid-cols-1",
+        activeColumns === 2 && "grid-cols-2",
+        activeColumns >= 3 && "grid-cols-3",
         className,
       )}
     >
       {logoSets.map((columnLogos, index) => (
         <LogoColumn
-          key={index}
+          key={`${activeColumns}-${index}`}
           logos={columnLogos}
           index={index}
           currentTime={currentTime}

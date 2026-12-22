@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 import { LIGHTING_CATEGORIES, SHOWROOM_INFO } from "@/data/lighting";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { cn } from "@/lib/utils";
 
 const PROJECT_TYPES = [
@@ -74,20 +75,20 @@ export function ContactForm() {
           )}
         </div>
 
-        <div className="flex flex-wrap gap-3 pt-1">
+        <div className="grid w-full grid-cols-1 gap-3 pt-1 sm:w-auto sm:grid-cols-2">
           <a
             href={`https://wa.me/${SHOWROOM_INFO.whatsappNumber}?text=${whatsappPreviewText}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#188C43] px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#147638]"
           >
-            <MessageCircle className="size-4" />
-            Send via WhatsApp
+            <WhatsAppIcon className="size-4 shrink-0" />
+            <span>Send via WhatsApp</span>
           </a>
           <button
             type="button"
             onClick={() => setSubmitted(false)}
-            className="inline-flex items-center rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:border-primary/50"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-border px-5 text-sm font-medium text-foreground transition-colors hover:border-primary/50"
           >
             Edit Details
           </button>
@@ -234,12 +235,12 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="flex flex-col items-stretch justify-between gap-3 pt-1 sm:flex-row sm:items-center">
+      <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground shadow-xs transition-opacity hover:opacity-90"
         >
-          <Send className="size-4" />
+          <Send className="size-4 shrink-0" />
           <span>Request Consultation</span>
         </button>
 
@@ -247,10 +248,10 @@ export function ContactForm() {
           href={`https://wa.me/${SHOWROOM_INFO.whatsappNumber}?text=${whatsappPreviewText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#188C43] px-5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#147638]"
         >
-          <MessageCircle className="size-4" />
-          <span>Or message on WhatsApp</span>
+          <WhatsAppIcon className="size-4 shrink-0" />
+          <span>WhatsApp Inquiry</span>
         </a>
       </div>
     </form>

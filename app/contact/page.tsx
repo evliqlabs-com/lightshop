@@ -4,11 +4,11 @@ import {
   ExternalLink,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
 } from "lucide-react";
 import { SHOWROOM_INFO } from "@/data/lighting";
 import { ContactForm } from "@/components/contact/contact-form";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 export const metadata: Metadata = {
   title: "Contact & Visit",
@@ -99,9 +99,9 @@ export default function ContactPage() {
                 href={`https://wa.me/${SHOWROOM_INFO.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-full bg-[#188C43] px-4 py-2.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-[#147638]"
               >
-                <MessageCircle className="size-3.5" />
+                <WhatsAppIcon className="size-4 shrink-0" />
                 WhatsApp Showroom
               </a>
               <a

@@ -23,9 +23,9 @@ export function CategoryShowcase() {
       </div>
 
       {/* Interactive Lighting Department Card (LogoCarousel) */}
-      <div className="mb-6 grid items-center gap-6 rounded-2xl border border-border bg-card p-5 shadow-xs sm:mb-8 sm:p-7 lg:grid-cols-12">
-        <div className="min-w-0 space-y-2.5 lg:col-span-5">
-          <h3 className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-[26px]">
+      <div className="mb-6 grid items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-xs sm:mb-8 sm:gap-6 sm:p-7 lg:grid-cols-12">
+        <div className="min-w-0 space-y-2 lg:col-span-5">
+          <h3 className="font-serif text-xl font-semibold tracking-tight text-foreground sm:text-[26px]">
             Six dedicated departments in our showroom
           </h3>
           <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
@@ -41,7 +41,7 @@ export function CategoryShowcase() {
           </Link>
         </div>
 
-        <div className="flex min-w-0 items-center justify-center rounded-xl border border-border/70 bg-background/70 px-2 py-4 sm:px-4 sm:py-5 lg:col-span-7">
+        <div className="flex min-w-0 items-center justify-center rounded-xl border border-border/70 bg-background/70 px-3 py-3 sm:px-4 sm:py-5 lg:col-span-7">
           <DepartmentLogoCarousel />
         </div>
       </div>

@@ -20,7 +20,7 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/90 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
+    <header className="dark sticky top-0 z-40 w-full border-b border-white/10 bg-[#0b0a09]/95 text-foreground backdrop-blur-xl supports-[backdrop-filter]:bg-[#0b0a09]/85">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Typographic wordmark only — no graphic logo */}
         <Link
@@ -68,7 +68,7 @@ export function SiteHeader() {
             type="button"
             onClick={openDrawer}
             aria-label={`Open quote shortlist (${totalCount} items)`}
-            className="relative inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:border-primary/50 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative inline-flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 text-xs font-medium text-foreground transition-colors hover:border-primary/60 hover:bg-white/10 outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Bookmark className="size-3.5 text-primary" />
             <span className="hidden sm:inline">Quote List</span>
@@ -77,7 +77,7 @@ export function SiteHeader() {
                 "inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[11px] leading-none tabular-nums",
                 totalCount > 0
                   ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground",
+                  : "bg-white/10 text-muted-foreground",
               )}
             >
               {totalCount}
@@ -89,7 +89,7 @@ export function SiteHeader() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground md:hidden outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-foreground transition-colors hover:border-white/30 hover:bg-white/10 md:hidden outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -98,7 +98,7 @@ export function SiteHeader() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-border/80 bg-background/95 px-4 pb-5 pt-3 backdrop-blur-xl md:hidden">
+        <div className="border-t border-white/10 bg-[#0b0a09]/98 px-4 pb-5 pt-3 backdrop-blur-xl md:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const active =
@@ -113,8 +113,8 @@ export function SiteHeader() {
                   className={cn(
                     "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "border border-border bg-card text-foreground"
-                      : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
+                      ? "border border-white/15 bg-white/10 text-foreground"
+                      : "text-muted-foreground hover:bg-white/5 hover:text-foreground",
                   )}
                 >
                   <span>{link.label}</span>
